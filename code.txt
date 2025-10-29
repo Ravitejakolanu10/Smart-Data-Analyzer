@@ -1,0 +1,45 @@
+if selected_model == "linear_regression":
+        model = LinearRegression()
+        problem_type = "Regression"
+    elif selected_model == "logistic_regression":
+        model = LogisticRegression()
+        problem_type = "Classification"
+    elif selected_model == "svm":
+        model = SVC(probability=True)
+        problem_type = "Classification"
+    elif selected_model == "naive_bayes":
+        model = GaussianNB()
+        problem_type = "Classification"
+    elif selected_model == "decision_tree":
+        model = DecisionTreeClassifier()
+        problem_type = "Classification"
+    elif selected_model == "random_forest":
+        model = RandomForestClassifier()
+        problem_type = "Classification"
+    else:
+        if pd.api.types.is_numeric_dtype(y) and y.nunique() > 10:
+            model = RandomForestRegressor()
+            problem_type = "Regression"
+        else:
+            model = RandomForestClassifier()
+            problem_type = "Classification"
+
+
+
+
+
+
+
+
+
+
+
+
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.svm import SVC
+from sklearn.naive_bayes import GaussianNB
+from sklearn.tree import DecisionTreeClassifier
+
+
+
+

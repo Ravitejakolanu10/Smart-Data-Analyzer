@@ -1,0 +1,151 @@
+Bike_ID,Date,Location,Brand,Model,Bike_Name,CC,Dealer,Price,Units_Sold,Total_Revenue
+1,2023-01-01,"London, UK",KTM,Adventure 250,KTM Adventure 250,248,BikeWorld,16183,1,16183
+2,2023-01-02,"Toronto, Canada",Kawasaki,Versys 650,Kawasaki Versys 650,649,Speed Motors,22403,17,380851
+3,2023-01-03,"Toronto, Canada",Harley-Davidson,Iron 883,Harley-Davidson Iron 883,883,Speed Motors,20128,3,60384
+4,2023-01-04,"Toronto, Canada",Yamaha,YZF R1,Yamaha YZF R1,998,FastTrack Showroom,13262,4,53048
+5,2023-01-05,"New York, USA",BMW,R 1250 GS,BMW R 1250 GS,1254,Speed Motors,19131,7,133917
+6,2023-01-06,"London, UK",Yamaha,R15 V4,Yamaha R15 V4,155,BikeWorld,24903,11,273933
+7,2023-01-07,"Toronto, Canada",Suzuki,Gixxer 250,Suzuki Gixxer 250,249,FastTrack Showroom,8241,18,148338
+8,2023-01-08,"Tokyo, Japan",Yamaha,YZF R1,Yamaha YZF R1,998,BikeWorld,12192,10,121920
+9,2023-01-09,"Dubai, UAE",Kawasaki,Versys 650,Kawasaki Versys 650,649,Zoom Bikes,18367,18,330606
+10,2023-01-10,"London, UK",Harley-Davidson,Sportster S,Harley-Davidson Sportster S,1252,Speed Motors,6334,16,101344
+11,2023-01-11,"Sydney, Australia",Honda,CB Shine,Honda CB Shine,124,Speed Motors,11313,14,158382
+12,2023-01-12,"Paris, France",Bajaj,Dominar 400,Bajaj Dominar 400,373,Speed Motors,14332,13,186316
+13,2023-01-13,"New York, USA",Kawasaki,Ninja H2,Kawasaki Ninja H2,998,RideOn Dealers,5777,12,69324
+14,2023-01-14,"Mumbai, India",Royal Enfield,Meteor 350,Royal Enfield Meteor 350,349,Zoom Bikes,22409,15,336135
+15,2023-01-15,"Dubai, UAE",Ducati,Diavel,Ducati Diavel,1262,Speed Motors,22692,5,113460
+16,2023-01-16,"Berlin, Germany",Yamaha,YZF R1,Yamaha YZF R1,998,FastTrack Showroom,7087,10,70870
+17,2023-01-17,"Sydney, Australia",Harley-Davidson,Sportster S,Harley-Davidson Sportster S,1252,Speed Motors,5652,2,11304
+18,2023-01-18,"Dubai, UAE",KTM,Duke 390,KTM Duke 390,373,Speed Motors,17483,1,17483
+19,2023-01-19,"London, UK",Suzuki,Gixxer 250,Suzuki Gixxer 250,249,BikeWorld,8610,8,68880
+20,2023-01-20,"Toronto, Canada",Yamaha,MT-09,Yamaha MT-09,847,Zoom Bikes,6696,2,13392
+21,2023-01-21,"Berlin, Germany",Yamaha,MT-09,Yamaha MT-09,847,Zoom Bikes,9567,8,76536
+22,2023-01-22,"Toronto, Canada",KTM,Adventure 250,KTM Adventure 250,248,Zoom Bikes,15689,19,298091
+23,2023-01-23,"Tokyo, Japan",Kawasaki,Versys 650,Kawasaki Versys 650,649,RideOn Dealers,14126,7,98882
+24,2023-01-24,"Toronto, Canada",Suzuki,Intruder,Suzuki Intruder,155,BikeWorld,21646,5,108230
+25,2023-01-25,"Tokyo, Japan",Honda,CB Shine,Honda CB Shine,124,Speed Motors,8723,11,95953
+26,2023-01-26,"New York, USA",KTM,RC 200,KTM RC 200,199,RideOn Dealers,13419,1,13419
+27,2023-01-27,"New York, USA",KTM,Adventure 250,KTM Adventure 250,248,FastTrack Showroom,18249,16,291984
+28,2023-01-28,"London, UK",Harley-Davidson,Iron 883,Harley-Davidson Iron 883,883,BikeWorld,7008,3,21024
+29,2023-01-29,"New York, USA",Honda,Dio,Honda Dio,109,BikeWorld,12339,12,148068
+30,2023-01-30,"Paris, France",BMW,F 900 R,BMW F 900 R,895,Speed Motors,24090,10,240900
+31,2023-01-31,"Toronto, Canada",KTM,RC 200,KTM RC 200,199,Zoom Bikes,9395,20,187900
+32,2023-02-01,"Dubai, UAE",Ducati,Monster 821,Ducati Monster 821,821,BikeWorld,12909,19,245271
+33,2023-02-02,"New York, USA",Yamaha,MT-09,Yamaha MT-09,847,Zoom Bikes,19450,6,116700
+34,2023-02-03,"Dubai, UAE",Kawasaki,Ninja H2,Kawasaki Ninja H2,998,FastTrack Showroom,24295,13,315835
+35,2023-02-04,"New York, USA",BMW,F 900 R,BMW F 900 R,895,BikeWorld,6488,18,116784
+36,2023-02-05,"Mumbai, India",Honda,CB Shine,Honda CB Shine,124,FastTrack Showroom,16680,1,16680
+37,2023-02-06,"Paris, France",Kawasaki,Versys 650,Kawasaki Versys 650,649,RideOn Dealers,8426,1,8426
+38,2023-02-07,"Mumbai, India",Ducati,Scrambler,Ducati Scrambler,803,Speed Motors,16472,1,16472
+39,2023-02-08,"Berlin, Germany",KTM,RC 200,KTM RC 200,199,BikeWorld,6697,13,87061
+40,2023-02-09,"Paris, France",KTM,Duke 390,KTM Duke 390,373,BikeWorld,19549,13,254137
+41,2023-02-10,"New York, USA",Ducati,Diavel,Ducati Diavel,1262,Zoom Bikes,7722,4,30888
+42,2023-02-11,"Tokyo, Japan",Yamaha,FZ-S,Yamaha FZ-S,149,BikeWorld,13328,6,79968
+43,2023-02-12,"Los Angeles, USA",Honda,CBR 1000RR,Honda CBR 1000RR,999,RideOn Dealers,12758,18,229644
+44,2023-02-13,"London, UK",Bajaj,Avenger 220,Bajaj Avenger 220,220,BikeWorld,12582,2,25164
+45,2023-02-14,"Sydney, Australia",Suzuki,Intruder,Suzuki Intruder,155,Speed Motors,5280,11,58080
+46,2023-02-15,"London, UK",Royal Enfield,Meteor 350,Royal Enfield Meteor 350,349,FastTrack Showroom,6789,12,81468
+47,2023-02-16,"London, UK",Yamaha,R15 V4,Yamaha R15 V4,155,RideOn Dealers,11212,15,168180
+48,2023-02-17,"Berlin, Germany",Bajaj,Avenger 220,Bajaj Avenger 220,220,BikeWorld,24009,16,384144
+49,2023-02-18,"Toronto, Canada",BMW,G 310 R,BMW G 310 R,313,Zoom Bikes,13854,18,249372
+50,2023-02-19,"Sydney, Australia",Honda,CBR 1000RR,Honda CBR 1000RR,999,Speed Motors,14020,4,56080
+51,2023-02-20,"Sydney, Australia",Bajaj,Pulsar NS200,Bajaj Pulsar NS200,199,FastTrack Showroom,15996,17,271932
+52,2023-02-21,"Berlin, Germany",Suzuki,Access 125,Suzuki Access 125,124,BikeWorld,19957,2,39914
+53,2023-02-22,"Toronto, Canada",Honda,CB Shine,Honda CB Shine,124,RideOn Dealers,12227,13,158951
+54,2023-02-23,"Dubai, UAE",Kawasaki,W175,Kawasaki W175,177,BikeWorld,23204,20,464080
+55,2023-02-24,"Berlin, Germany",Honda,Hornet 2.0,Honda Hornet 2.0,184,BikeWorld,14021,15,210315
+56,2023-02-25,"Berlin, Germany",Yamaha,FZ-S,Yamaha FZ-S,149,FastTrack Showroom,11035,10,110350
+57,2023-02-26,"Dubai, UAE",Harley-Davidson,Fat Boy,Harley-Davidson Fat Boy,1868,Speed Motors,15194,3,45582
+58,2023-02-27,"Dubai, UAE",KTM,Duke 250,KTM Duke 250,248,Speed Motors,13131,6,78786
+59,2023-02-28,"Toronto, Canada",Ducati,Monster 821,Ducati Monster 821,821,Speed Motors,14332,8,114656
+60,2023-03-01,"New York, USA",Ducati,Monster 821,Ducati Monster 821,821,Zoom Bikes,19188,1,19188
+61,2023-03-02,"London, UK",BMW,F 900 R,BMW F 900 R,895,Zoom Bikes,14824,17,252008
+62,2023-03-03,"Sydney, Australia",Honda,CBR 1000RR,Honda CBR 1000RR,999,Speed Motors,11339,6,68034
+63,2023-03-04,"Mumbai, India",KTM,Adventure 250,KTM Adventure 250,248,RideOn Dealers,18464,9,166176
+64,2023-03-05,"Tokyo, Japan",Honda,CBR 1000RR,Honda CBR 1000RR,999,Speed Motors,21685,12,260220
+65,2023-03-06,"New York, USA",BMW,R 1250 GS,BMW R 1250 GS,1254,RideOn Dealers,7612,13,98956
+66,2023-03-07,"New York, USA",Honda,Hornet 2.0,Honda Hornet 2.0,184,FastTrack Showroom,16747,4,66988
+67,2023-03-08,"Dubai, UAE",Suzuki,Gixxer 250,Suzuki Gixxer 250,249,FastTrack Showroom,24007,7,168049
+68,2023-03-09,"Berlin, Germany",Bajaj,Avenger 220,Bajaj Avenger 220,220,Speed Motors,21937,19,416803
+69,2023-03-10,"Los Angeles, USA",Yamaha,R15 V4,Yamaha R15 V4,155,BikeWorld,16665,5,83325
+70,2023-03-11,"Paris, France",Yamaha,FZ-S,Yamaha FZ-S,149,Zoom Bikes,9942,8,79536
+71,2023-03-12,"New York, USA",KTM,Duke 250,KTM Duke 250,248,BikeWorld,19811,13,257543
+72,2023-03-13,"New York, USA",KTM,Adventure 250,KTM Adventure 250,248,Speed Motors,8574,12,102888
+73,2023-03-14,"New York, USA",Bajaj,Dominar 400,Bajaj Dominar 400,373,Zoom Bikes,22099,9,198891
+74,2023-03-15,"Tokyo, Japan",Suzuki,Access 125,Suzuki Access 125,124,FastTrack Showroom,19952,8,159616
+75,2023-03-16,"New York, USA",Ducati,Scrambler,Ducati Scrambler,803,Speed Motors,23990,10,239900
+76,2023-03-17,"Toronto, Canada",KTM,RC 200,KTM RC 200,199,RideOn Dealers,17666,13,229658
+77,2023-03-18,"Los Angeles, USA",KTM,Duke 250,KTM Duke 250,248,FastTrack Showroom,13080,1,13080
+78,2023-03-19,"Tokyo, Japan",Suzuki,Gixxer 250,Suzuki Gixxer 250,249,Zoom Bikes,10501,9,94509
+79,2023-03-20,"Tokyo, Japan",Yamaha,YZF R1,Yamaha YZF R1,998,Speed Motors,6373,16,101968
+80,2023-03-21,"Dubai, UAE",Ducati,Panigale V4,Ducati Panigale V4,1103,Speed Motors,18419,6,110514
+81,2023-03-22,"Los Angeles, USA",Yamaha,FZ-S,Yamaha FZ-S,149,FastTrack Showroom,9822,2,19644
+82,2023-03-23,"London, UK",Kawasaki,Versys 650,Kawasaki Versys 650,649,RideOn Dealers,22238,1,22238
+83,2023-03-24,"London, UK",KTM,Duke 250,KTM Duke 250,248,Zoom Bikes,12702,2,25404
+84,2023-03-25,"London, UK",Royal Enfield,Himalayan,Royal Enfield Himalayan,411,Zoom Bikes,17236,5,86180
+85,2023-03-26,"Berlin, Germany",BMW,F 900 R,BMW F 900 R,895,Zoom Bikes,13358,15,200370
+86,2023-03-27,"Tokyo, Japan",Harley-Davidson,Iron 883,Harley-Davidson Iron 883,883,Zoom Bikes,21244,18,382392
+87,2023-03-28,"Paris, France",Kawasaki,Ninja H2,Kawasaki Ninja H2,998,Zoom Bikes,14394,1,14394
+88,2023-03-29,"New York, USA",Bajaj,Avenger 220,Bajaj Avenger 220,220,Speed Motors,8803,20,176060
+89,2023-03-30,"New York, USA",Suzuki,Access 125,Suzuki Access 125,124,FastTrack Showroom,8997,5,44985
+90,2023-03-31,"Tokyo, Japan",Kawasaki,W175,Kawasaki W175,177,Speed Motors,24538,4,98152
+91,2023-04-01,"Mumbai, India",Bajaj,Pulsar NS200,Bajaj Pulsar NS200,199,Zoom Bikes,18759,14,262626
+92,2023-04-02,"New York, USA",Bajaj,Dominar 400,Bajaj Dominar 400,373,FastTrack Showroom,15150,5,75750
+93,2023-04-03,"Mumbai, India",Kawasaki,Versys 650,Kawasaki Versys 650,649,BikeWorld,6985,14,97790
+94,2023-04-04,"Paris, France",Ducati,Monster 821,Ducati Monster 821,821,BikeWorld,23836,1,23836
+95,2023-04-05,"Paris, France",Suzuki,Intruder,Suzuki Intruder,155,Zoom Bikes,15138,8,121104
+96,2023-04-06,"Sydney, Australia",Bajaj,Avenger 220,Bajaj Avenger 220,220,FastTrack Showroom,8147,18,146646
+97,2023-04-07,"Los Angeles, USA",Royal Enfield,Classic 350,Royal Enfield Classic 350,349,Speed Motors,22086,20,441720
+98,2023-04-08,"Sydney, Australia",Honda,Dio,Honda Dio,109,Zoom Bikes,12779,19,242801
+99,2023-04-09,"Dubai, UAE",Royal Enfield,Hunter 350,Royal Enfield Hunter 350,349,RideOn Dealers,20871,19,396549
+100,2023-04-10,"Tokyo, Japan",Bajaj,Pulsar NS200,Bajaj Pulsar NS200,199,Speed Motors,20663,17,351271
+101,2023-04-11,"Toronto, Canada",Harley-Davidson,Iron 883,Harley-Davidson Iron 883,883,RideOn Dealers,22149,16,354384
+102,2023-04-12,"New York, USA",Royal Enfield,Himalayan,Royal Enfield Himalayan,411,Zoom Bikes,24233,14,339262
+103,2023-04-13,"Paris, France",Harley-Davidson,Street Bob,Harley-Davidson Street Bob,1745,Zoom Bikes,22265,10,222650
+104,2023-04-14,"London, UK",BMW,S 1000 RR,BMW S 1000 RR,999,Speed Motors,5870,15,88050
+105,2023-04-15,"Los Angeles, USA",Kawasaki,Ninja H2,Kawasaki Ninja H2,998,BikeWorld,15235,9,137115
+106,2023-04-16,"Paris, France",Kawasaki,Z900,Kawasaki Z900,948,Speed Motors,17806,18,320508
+107,2023-04-17,"Toronto, Canada",KTM,Adventure 250,KTM Adventure 250,248,Zoom Bikes,10572,17,179724
+108,2023-04-18,"Toronto, Canada",Suzuki,Gixxer 250,Suzuki Gixxer 250,249,RideOn Dealers,17153,10,171530
+109,2023-04-19,"Sydney, Australia",Yamaha,FZ-S,Yamaha FZ-S,149,Speed Motors,9416,11,103576
+110,2023-04-20,"Paris, France",Ducati,Panigale V4,Ducati Panigale V4,1103,Zoom Bikes,18243,18,328374
+111,2023-04-21,"Los Angeles, USA",Honda,CB Shine,Honda CB Shine,124,BikeWorld,21515,10,215150
+112,2023-04-22,"Los Angeles, USA",Royal Enfield,Himalayan,Royal Enfield Himalayan,411,RideOn Dealers,14948,18,269064
+113,2023-04-23,"New York, USA",Ducati,Diavel,Ducati Diavel,1262,BikeWorld,19398,9,174582
+114,2023-04-24,"Los Angeles, USA",Honda,CBR 1000RR,Honda CBR 1000RR,999,Speed Motors,21709,16,347344
+115,2023-04-25,"Mumbai, India",Ducati,Diavel,Ducati Diavel,1262,Speed Motors,7053,18,126954
+116,2023-04-26,"Tokyo, Japan",Ducati,Panigale V4,Ducati Panigale V4,1103,FastTrack Showroom,17587,13,228631
+117,2023-04-27,"Toronto, Canada",Kawasaki,Ninja H2,Kawasaki Ninja H2,998,Speed Motors,9403,9,84627
+118,2023-04-28,"Mumbai, India",Kawasaki,W175,Kawasaki W175,177,BikeWorld,5014,20,100280
+119,2023-04-29,"London, UK",Suzuki,Intruder,Suzuki Intruder,155,Zoom Bikes,14936,1,14936
+120,2023-04-30,"London, UK",Honda,CB Shine,Honda CB Shine,124,RideOn Dealers,12601,8,100808
+121,2023-05-01,"Mumbai, India",Harley-Davidson,Iron 883,Harley-Davidson Iron 883,883,Zoom Bikes,9336,3,28008
+122,2023-05-02,"Mumbai, India",Kawasaki,W175,Kawasaki W175,177,BikeWorld,21558,7,150906
+123,2023-05-03,"Sydney, Australia",Harley-Davidson,Sportster S,Harley-Davidson Sportster S,1252,Zoom Bikes,16595,17,282115
+124,2023-05-04,"Mumbai, India",Harley-Davidson,Fat Boy,Harley-Davidson Fat Boy,1868,RideOn Dealers,9296,10,92960
+125,2023-05-05,"New York, USA",Royal Enfield,Classic 350,Royal Enfield Classic 350,349,Zoom Bikes,8848,15,132720
+126,2023-05-06,"Tokyo, Japan",Yamaha,R15 V4,Yamaha R15 V4,155,Zoom Bikes,5005,13,65065
+127,2023-05-07,"Los Angeles, USA",KTM,Adventure 250,KTM Adventure 250,248,FastTrack Showroom,11888,1,11888
+128,2023-05-08,"Mumbai, India",Suzuki,Intruder,Suzuki Intruder,155,FastTrack Showroom,21962,9,197658
+129,2023-05-09,"London, UK",KTM,RC 200,KTM RC 200,199,RideOn Dealers,5328,9,47952
+130,2023-05-10,"Mumbai, India",Harley-Davidson,Sportster S,Harley-Davidson Sportster S,1252,BikeWorld,5386,15,80790
+131,2023-05-11,"New York, USA",Honda,CBR 1000RR,Honda CBR 1000RR,999,FastTrack Showroom,17492,2,34984
+132,2023-05-12,"Mumbai, India",KTM,Adventure 250,KTM Adventure 250,248,RideOn Dealers,6091,17,103547
+133,2023-05-13,"Berlin, Germany",Royal Enfield,Hunter 350,Royal Enfield Hunter 350,349,Zoom Bikes,11763,20,235260
+134,2023-05-14,"Paris, France",BMW,G 310 R,BMW G 310 R,313,Zoom Bikes,20462,1,20462
+135,2023-05-15,"New York, USA",Ducati,Diavel,Ducati Diavel,1262,RideOn Dealers,13295,5,66475
+136,2023-05-16,"Los Angeles, USA",Royal Enfield,Meteor 350,Royal Enfield Meteor 350,349,BikeWorld,24826,18,446868
+137,2023-05-17,"Berlin, Germany",Harley-Davidson,Street Bob,Harley-Davidson Street Bob,1745,RideOn Dealers,9024,1,9024
+138,2023-05-18,"Paris, France",Bajaj,Avenger 220,Bajaj Avenger 220,220,FastTrack Showroom,6676,15,100140
+139,2023-05-19,"Dubai, UAE",BMW,G 310 R,BMW G 310 R,313,Speed Motors,18758,19,356402
+140,2023-05-20,"London, UK",Royal Enfield,Hunter 350,Royal Enfield Hunter 350,349,RideOn Dealers,20911,18,376398
+141,2023-05-21,"Los Angeles, USA",Harley-Davidson,Street Bob,Harley-Davidson Street Bob,1745,FastTrack Showroom,11272,11,123992
+142,2023-05-22,"Dubai, UAE",BMW,S 1000 RR,BMW S 1000 RR,999,Zoom Bikes,8140,4,32560
+143,2023-05-23,"Sydney, Australia",KTM,Adventure 250,KTM Adventure 250,248,RideOn Dealers,8831,11,97141
+144,2023-05-24,"New York, USA",Honda,Hornet 2.0,Honda Hornet 2.0,184,Zoom Bikes,24525,1,24525
+145,2023-05-25,"Berlin, Germany",Yamaha,R15 V4,Yamaha R15 V4,155,Speed Motors,11601,12,139212
+146,2023-05-26,"Paris, France",Honda,CBR 1000RR,Honda CBR 1000RR,999,Speed Motors,15211,6,91266
+147,2023-05-27,"Toronto, Canada",Yamaha,FZ-S,Yamaha FZ-S,149,RideOn Dealers,17043,6,102258
+148,2023-05-28,"Paris, France",Royal Enfield,Classic 350,Royal Enfield Classic 350,349,Zoom Bikes,9538,11,104918
+149,2023-05-29,"Los Angeles, USA",Suzuki,Gixxer 250,Suzuki Gixxer 250,249,Zoom Bikes,9393,13,122109
+150,2023-05-30,"London, UK",BMW,S 1000 RR,BMW S 1000 RR,999,BikeWorld,17800,10,178000

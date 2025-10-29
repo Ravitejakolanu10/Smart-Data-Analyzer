@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset Insights</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #f4f6f9, #eef1f5);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #333;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            color: #222;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: auto;
+        }
+
+        .section {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .img-fluid {
+            display: block;
+            margin: 20px auto;
+            max-width: 90%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background-color: #0066cc;
+            border-color: #0066cc;
+            border-radius: 8px;
+            font-size: 16px;
+            padding: 10px 24px;
+        }
+
+        .btn-primary:hover {
+            background-color: #005bb5;
+        }
+
+        .print-btn {
+            background-color: #343a40;
+            color: #fff;
+            border-radius: 8px;
+            padding: 10px 24px;
+            margin-bottom: 20px;
+        }
+
+        .print-btn:hover {
+            background-color: #23272b;
+        }
+
+        .alert-info {
+            background-color: #eaf4fe;
+            color: #004085;
+            border: 1px solid #b8daff;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        @media print {
+            .no-print, .btn, .print-btn {
+                display: none !important;
+            }
+            body {
+                background-color: white;
+            }
+            .container {
+                width: 100%;
+                padding: 0;
+            }
+            .section {
+                box-shadow: none;
+                border: none;
+                padding: 10px;
+            }
+            img {
+                max-width: 100% !important;
+                page-break-inside: avoid;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="container mt-5">
+
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print Report</button>
+
+
+    
+
+    <div class="section">
+        <h5>🔊 Listen to Summary</h5>
+        <audio controls>
+            <source src="{{ url_for('play_audio') }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+
+
+    <div class="section">
+    <h3>🧠 Auto Insights</h3>
+    <p>{{ auto_insights }}</p>
+    <a href="/static/profile_report.html" class="btn btn-outline-primary mt-2" target="_blank">
+        View Full Profiling Report 🔍
+    </a>
+</div>
+
+
+    <div class="section">
+        <h1>📊 Dataset Insights</h1>
+        {{description|safe}}
+        <ul>
+            <li><strong>Total Rows:</strong> {{ info['Total Rows'] }}</li>
+            <li><strong>Total Columns:</strong> {{ info['Total Columns'] }}</li>
+            <li><strong>Columns:</strong> {{ info['Columns'] }}</li>
+        </ul>
+    </div>
+
+
+    <div class="accordion" id="insightsAccordion">
+        
+    <div class="accordion-item">
+  <h2 class="accordion-header" id="headingColumns">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseColumns" aria-expanded="false" aria-controls="collapseColumns">
+      🔢 Columns Information
+    </button>
+  </h2>
+  <div id="collapseColumns" class="accordion-collapse collapse" aria-labelledby="headingColumns">
+    <div class="accordion-body">
+
+      <h2>🧮 Numerical Columns</h2>
+      <ul>{% for col in numerical_cols %}<li>{{ col }}</li>{% endfor %}</ul>
+
+      <h2>🔠 Categorical Columns</h2>
+      <ul>{% for col in categorical_cols %}<li>{{ col }}</li>{% endfor %}</ul>
+
+      <h2>📌 Independent Variables</h2>
+      <ul>{% for col in independent_variables %}<li>{{ col }}</li>{% endfor %}</ul>
+
+      <h2>🎯 Dependent Variable</h2>
+      <ul><li>{{ dependent_variable }}</li></ul>
+
+      <h2>🎯 Target Variable</h2>
+      <ul><li>{{ target_column | safe }}</li></ul>
+
+      <h2>🎯 Selected Model</h2>
+      <ul><li>{{ selected_model | safe }}</li></ul>
+
+            </div>
+            </div>
+        </div>
+    
+
+        
+        
+    <div class="accordion-item">
+  <h2 class="accordion-header" id="headingDataTypes">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDataTypes" aria-expanded="false" aria-controls="collapseDataTypes">
+      🧩 Data Types & Missing Data
+    </button>
+  </h2>
+  <div id="collapseDataTypes" class="accordion-collapse collapse" aria-labelledby="headingDataTypes">
+    <div class="accordion-body">
+
+      <h2>📁 Data Types</h2>
+      {{ dataset_dtypes | safe }}
+
+      <h3>🧩 Missing Data</h3>
+      {{ missing_data | safe }}
+
+      <h3>📈 Feature Variance</h3>
+      {{ feature_variance | safe }}
+
+      <h3>📊 Outliers</h3>
+      {{ outliers | safe }}
+      <img src="static/outliers.png" alt="Outliers" class="img-fluid">
+
+    </div>
+  </div>
+</div>
+
+
+
+    <div class="accordion-item">
+  <h2 class="accordion-header" id="headingStats">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStats" aria-expanded="false" aria-controls="collapseStats">
+      📉 Statistical Summary & Correlation
+    </button>
+  </h2>
+  <div id="collapseStats" class="accordion-collapse collapse" aria-labelledby="headingStats">
+    <div class="accordion-body">
+
+      <h3>📉 Statistical Summary</h3>
+      {{ statistical_data | safe }}
+
+      <h3>📌 Correlation Matrix</h3>
+      {{ correlation | safe }}
+      <img src="static/heatmap.png" alt="Correlation Heatmap" class="img-fluid">
+      <img src="static/pairplot.png" alt="Pairplot" class="img-fluid">
+
+    </div>
+  </div>
+</div>
+
+
+
+        <div class="accordion-item">
+  <h2 class="accordion-header" id="headingProblemType">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProblemType" aria-expanded="false" aria-controls="collapseProblemType">
+      🧠 Problem Type & Summary
+    </button>
+  </h2>
+  <div id="collapseProblemType" class="accordion-collapse collapse" aria-labelledby="headingProblemType">
+    <div class="accordion-body">
+
+      <h3>🧠 Problem Type: {{ problem_type }}</h3>
+
+      <div class="alert alert-info mt-3">
+        <strong>🧠 Problem Type:</strong> {{ problem_type }}<br>
+        <strong>🧾 Rows:</strong> {{ info['Total Rows'] }} |
+        <strong>📊 Columns:</strong> {{ info['Total Columns'] }}<br>
+        <strong>🎯 Dependent Variable:</strong> {{ dependent_variable }}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+    <!-- Accordion Item: Model Performance -->
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingModelPerformance">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModelPerformance" aria-expanded="false" aria-controls="collapseModelPerformance">
+      📈 Model Performance
+    </button>
+  </h2>
+  <div id="collapseModelPerformance" class="accordion-collapse collapse" aria-labelledby="headingModelPerformance">
+    <div class="accordion-body">
+
+      {% if problem_type == "Classification" %}
+      <h4 class="mt-3">✅ Classification Metrics</h4>
+      <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>Accuracy:</strong> {{ metrics["Accuracy"] }}</li>
+        <li class="list-group-item"><strong>Precision:</strong> {{ metrics["Precision"] }}</li>
+        <li class="list-group-item"><strong>Recall:</strong> {{ metrics["Recall"] }}</li>
+        <li class="list-group-item"><strong>F1 Score:</strong> {{ metrics["F1 Score"] }}</li>
+        <li class="list-group-item"><strong>ROC AUC:</strong> {{ metrics["ROC AUC"] }}</li>
+      </ul>
+      <img src="static/confusion_matrix.png" alt="Confusion Matrix" class="img-fluid mb-3">
+      <img src="static/roc_curve.png" alt="ROC Curve" class="img-fluid mb-4">
+      <hr class="my-4">
+      {% endif %}
+
+      {% if problem_type == "Regression" %}
+      <h4 class="mt-3">📉 Regression Metrics</h4>
+      <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>MSE:</strong> {{ metrics["MSE"] }}</li>
+        <li class="list-group-item"><strong>RMSE:</strong> {{ metrics["RMSE"] }}</li>
+        <li class="list-group-item"><strong>MAE:</strong> {{ metrics["MAE"] }}</li>
+        <li class="list-group-item"><strong>R² Score:</strong> {{ metrics["R2"] }}</li>
+      </ul>
+      <img src="static/target_distribution.png" alt="Target Distribution" class="img-fluid mb-3">
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+    <!-- Accordion Item: Class Distribution & Clusters -->
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingClassDist">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClassDist" aria-expanded="false" aria-controls="collapseClassDist">
+      📍 Class Distribution & Clusters
+    </button>
+  </h2>
+  <div id="collapseClassDist" class="accordion-collapse collapse" aria-labelledby="headingClassDist">
+    <div class="accordion-body">
+      {% if imbalance_warning %}
+        <div class="alert alert-warning" role="alert">
+          {{ imbalance_warning | safe }}
+        </div>
+      {% endif %}
+      <h5>Clusters</h5>
+      <img src="static/clusters.png" alt="Clusters" class="img-fluid">
+    </div>
+  </div>
+</div>
+
+
+{% if model_comparison %}
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingModelComparison">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModelComparison" aria-expanded="false" aria-controls="collapseModelComparison">
+      📊 Model Comparison Results
+    </button>
+  </h2>
+  <div id="collapseModelComparison" class="accordion-collapse collapse" aria-labelledby="headingModelComparison">
+    <div class="accordion-body">
+      {{ model_comparison | safe }}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+
+
+
+    <!-- Manual Prediction Form -->
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingPredict">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePredict" aria-expanded="false" aria-controls="collapsePredict">
+      🔮 Manual Prediction
+    </button>
+  </h2>
+  <div id="collapsePredict" class="accordion-collapse collapse" aria-labelledby="headingPredict">
+    <div class="accordion-body">
+      <form method="POST" action="/predict_manual">
+        <table class="table">
+          <thead>
+            <tr><th>Feature</th><th>Input</th></tr>
+          </thead>
+          <tbody>
+            {% for col in independent_variables %}
+            <tr>
+              <td>{{ col }}</td>
+              <td><input type="text" name="{{ col }}" class="form-control" required></td>
+            </tr>
+            {% endfor %}
+            <tr>
+              <td><strong>{{ target_column }}</strong> (Actual)</td>
+              <td><input type="text" name="actual_target" class="form-control"></td>
+            </tr>
+          </tbody>
+        </table>
+        <button type="submit" class="btn btn-success">🔮 Predict</button>
+      </form>
+
+      {% if show_result %}
+      <div class="alert alert-info mt-3">
+        🔍 <strong>Actual:</strong> {{ actual }} <br>
+        🔮 <strong>Predicted {{ target_column }}:</strong> <b>{{ prediction }}</b>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</div>
+
+
+    <!-- Predict on New Data -->
+<div class="section no-print">
+  <h3>📥 Predict on New Data</h3>
+  <form method="POST" action="/predict" enctype="multipart/form-data">
+      <div class="mb-3">
+          <label for="testfile" class="form-label">Upload CSV File:</label>
+          <input type="file" class="form-control" name="testfile" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">🔮 Predict and Download Results</button>
+  </form>
+</div>
+
+
+
+
+    <form method="post" action="/custom_visuals" class="no-print mb-3">
+        <input type="hidden" name="filename" value="{{ filename }}">
+        <button class="btn btn-primary w-100" type="submit">📊 Create Custom Visualizations</button>
+    </form>
+
+    <form method="post" action="/generate_pdf" class="no-print mb-5">
+        <input type="hidden" name="filename" value="{{ filename }}">
+        <button class="btn btn-primary w-100" type="submit">📥 Download PDF Report</button>
+    </form>
+
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print Report</button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

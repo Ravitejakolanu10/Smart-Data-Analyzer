@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Dataset Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            
+            font-family: 'Segoe UI', sans-serif;
+            padding-bottom: 100px;
+        }
+
+        .main-heading {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: black;
+            margin-bottom: 30px;
+        }
+
+        .upload-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .upload-btn {
+            height: 50px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+
+        .table-preview-wrapper {
+        max-height: 70vh;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        background-color: #ffffff;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .table-preview-wrapper table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table-preview-wrapper th {
+        position: sticky;
+        top: 0;
+        background-color: #f1f1f1;
+        z-index: 2;
+    }
+
+    .table-preview-wrapper td, .table-preview-wrapper th {
+        padding: 10px;
+        border: 1px solid #dee2e6;
+        text-align: left;
+    }
+
+        .table-preview {
+            max-height: 60vh;
+            overflow-y: auto;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .attribute-table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 1;
+        }
+
+        .card {
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 25px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 15px;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        #loadingSpinner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255,255,255,0.8);
+            z-index: 2000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .upload-box {
+        border: 2px dashed #0d6efd;
+        padding: 40px;
+        text-align: center;
+        border-radius: 12px;
+        background-color:transparent;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+
+    
+
+    .upload-box input[type="file"] {z
+        display: none;
+    }
+
+    .upload-box label {
+        cursor: pointer;
+        font-size: 18px;
+        color: #0d6efd;
+        font-weight: 600;
+    }
+
+    .upload-box span {
+        display: block;
+        font-size: 14px;
+        color: #666;
+        margin-top: 10px;
+    }
+    </style>
+</head>
+<body class="container mt-4">
+
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+  {% if message %}
+  <div id="liveToast" class="toast align-items-center text-bg-success border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        {{ message }}
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+
+
+
+    <div id="loadingSpinner">
+        <img src="{{ url_for('static', filename='loading/process.gif') }}" width="100" alt="Loading...">
+        <h4 class="mt-3">Processing your dataset, please wait...</h4>
+    </div>
+
+    <div class="main-heading">
+        📊 Dataset Insights & Visualizations
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+    <div class="upload-box">
+        <label for="dataset">📁 Click or drag a CSV, XLSX, or JSON file to upload</label>
+        <input type="file" name="dataset" id="dataset" accept=".csv,.json,.xlsx,.xls" onchange="this.form.submit()">
+        <span>Supported formats: .csv, .xlsx, .json</span>
+    </div>
+</form>
+    <br>
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="dataset" id="jsonUpload" accept=".json" class="d-none" onchange="this.form.submit()">
+            <label for="jsonUpload" class="btn btn-outline-primary upload-btn">📄 Load JSON</label>
+        </form>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="dataset" id="csvUpload" accept=".csv" class="d-none" onchange="this.form.submit()">
+            <label for="csvUpload" class="btn btn-outline-primary upload-btn">📊 Load CSV</label>
+        </form>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="dataset" id="xlsxUpload" accept=".xlsx,.xls" class="d-none" onchange="this.form.submit()">
+            <label for="xlsxUpload" class="btn btn-outline-primary upload-btn">📘 Load Excel</label>
+        </form>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#historyModal">
+        🕘 Upload History
+    </button>
+</div>
+    <div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="historyModalLabel">📂 Upload History</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {% if history %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Filename</th>
+                                <th>File Type</th>
+                                <th>Uploaded At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in history %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ item.filename }}</td>
+                                <td>{{ item.filetype }}</td>
+                                <td>{{ item.time }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p>No uploads yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    {% if preview %}
+    <!-- Dataset Preview -->
+    <div class="row justify-content-center">
+            <h5 class="mb-3">Dataset Preview</h5>
+    <div class="table-preview-wrapper table-responsive">
+        {{ preview | safe }}
+    </div>
+        
+    </div>
+
+    
+<div class="sticky-footer">
+    <button type="button" class="btn btn-success btn-lg px-5" data-bs-toggle="modal" data-bs-target="#insightModal">
+        🚀 View Insights
+    </button>
+</div>
+
+<!-- Modal for Selecting Target & Model before Viewing Insights -->
+<div class="modal fade" id="insightModal" tabindex="-1" aria-labelledby="insightModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="POST" action="/insights">
+                <input type="hidden" name="filename" value="{{ filename }}">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="insightModalLabel">🔍 Select Target & Model</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="target_modal" class="form-label">🎯 Target Column</label>
+                        <select class="form-select" id="target_modal" name="target" required>
+                            <option value="" disabled selected>-- Select Target Column --</option>
+                            {% for col in columns %}
+                            <option value="{{ col }}">{{ col }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="model_modal" class="form-label">📈 Machine Learning Model</label>
+                        <select class="form-select" id="model_modal" name="model" required>
+                            <option value="" disabled selected>-- Select a Model --</option>
+                            <option value="linear_regression">Linear Regression</option>
+                            <option value="logistic_regression">Logistic Regression</option>
+                            <option value="svm">Support Vector Machine (SVM)</option>
+                            <option value="naive_bayes">Naive Bayes</option>
+                            <option value="decision_tree">Decision Tree</option>
+                            <option value="random_forest">Random Forest</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">🚀 View Insights</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Ensure Bootstrap JS is loaded -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    {% endif %}
+
+    <script>
+        document.querySelectorAll("form").forEach(form => {
+            form.addEventListener("submit", () => {
+                document.getElementById("loadingSpinner").style.display = "block";
+            });
+        });
+
+        window.addEventListener('load', function () {
+            document.getElementById("loadingSpinner").style.display = "none";
+        });
+    </script>
+</body>
+</html>
